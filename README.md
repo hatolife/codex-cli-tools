@@ -21,7 +21,7 @@ cd codex-cli-tools
 ./install.sh
 ```
 
-This installs `codex-clipboard-image` to `~/.local/bin` and updates `~/.codex/AGENTS.md` through `codex exec`.
+This installs `codex-clipboard-image` to `~/.local/bin`, installs the PowerShell helper to `~/.local/share/codex-cli-tools/scripts/`, and updates `~/.codex/AGENTS.md` through `codex exec`.
 
 ## Manual usage
 

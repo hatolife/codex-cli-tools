@@ -2,7 +2,21 @@
 set -euo pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-win_script="$(wslpath -w "$script_dir/scripts/save-clipboard-image-wsl.ps1")"
+repo_script="$script_dir/scripts/save-clipboard-image-wsl.ps1"
+installed_script="${XDG_DATA_HOME:-$HOME/.local/share}/codex-cli-tools/scripts/save-clipboard-image-wsl.ps1"
+
+if [ -f "$repo_script" ]; then
+    ps_script="$repo_script"
+elif [ -f "$installed_script" ]; then
+    ps_script="$installed_script"
+else
+    echo "PowerShell helper script not found." >&2
+    echo "Checked: $repo_script" >&2
+    echo "Checked: $installed_script" >&2
+    exit 1
+fi
+
+win_script="$(wslpath -w "$ps_script")"
 
 output_path="${1:-/tmp/codex-clipboard.png}"
 win_output_path="$(wslpath -w "$output_path")"
