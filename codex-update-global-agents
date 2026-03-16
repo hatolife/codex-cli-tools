@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+prompt_file="$script_dir/prompts/update-global-agents.md"
+
+if ! command -v codex >/dev/null 2>&1; then
+    echo "codex command not found on PATH" >&2
+    exit 127
+fi
+
+codex exec \
+    --skip-git-repo-check \
+    --full-auto \
+    -C /home/user \
+    --add-dir /home/user/.codex \
+    --output-last-message /tmp/codex-update-global-agents.last.txt \
+    - <"$prompt_file"

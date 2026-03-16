@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+win_script="$(wslpath -w "$script_dir/scripts/save-clipboard-image-wsl.ps1")"
+
+output_path="${1:-/tmp/codex-clipboard.png}"
+win_output_path="$(wslpath -w "$output_path")"
+
+powershell.exe -Sta -NoProfile -ExecutionPolicy Bypass -File "$win_script" -OutputPath "$win_output_path"
