@@ -12,6 +12,7 @@ Requirements:
 
 <!-- BEGIN codex-clipboard-image -->
 When the user asks to inspect, recognize, read, or reference the current clipboard image, run `codex-clipboard-image /tmp/codex-clipboard.png` first and then inspect `/tmp/codex-clipboard.png`.
+Executables under `~/.local/bin/` may be used by absolute path even when `~/.local/bin` is not on PATH.
 If `codex-clipboard-image` is not on PATH, run `/home/user/.local/bin/codex-clipboard-image /tmp/codex-clipboard.png` instead.
 If the command fails, briefly report the exact failure and ask the user to refresh the Windows clipboard image before retrying.
 <!-- END codex-clipboard-image -->
